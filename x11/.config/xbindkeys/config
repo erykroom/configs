@@ -1,0 +1,35 @@
+# Brightness
+"xbacklight -inc 10"
+   XF86MonBrightnessUp
+"xbacklight -dec 10"
+   XF86MonBrightnessDown
+
+# Volume (capped at 100%); USR1 makes slstatus redraw
+"wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+; pkill -USR1 -x slstatus"
+   XF86AudioRaiseVolume
+"wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-; pkill -USR1 -x slstatus"
+   XF86AudioLowerVolume
+"pactl set-sink-mute @DEFAULT_SINK@ toggle; pkill -USR1 -x slstatus"
+   XF86AudioMute
+
+# Mic mute (F4, LED follows)
+"wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
+   XF86AudioMicMute
+
+# mpd: media keys
+"mpc toggle"
+   XF86AudioPlay
+"mpc next"
+   XF86AudioNext
+"mpc prev"
+   XF86AudioPrev
+
+# mpd: Ctrl+Alt+arrows
+"mpc toggle"
+   Control+Alt + Down
+"mpc stop"
+   Control+Alt + Up
+"mpc next"
+   Control+Alt + Right
+"mpc prev"
+   Control+Alt + Left

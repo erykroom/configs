@@ -1,0 +1,41 @@
+# Ranger habits on top of yazi's defaults (prepend wins over the defaults).
+# Press ~ in yazi for the full list.
+
+[mgr]
+prepend_keymap = [
+	# copy / cut / paste
+	{ on = [ "y", "y" ], run = "yank",           desc = "Copy (yy)" },
+	{ on = [ "d", "d" ], run = "yank --cut",     desc = "Cut (dd)" },
+	{ on = [ "p", "p" ], run = "paste",          desc = "Paste (pp)" },
+	{ on = [ "p", "o" ], run = "paste --force",  desc = "Paste, overwrite (po)" },
+	{ on = [ "u", "y" ], run = "unyank",         desc = "Cancel copy/cut (uy)" },
+
+	# delete
+	{ on = [ "D", "D" ], run = "remove",                desc = "Move to trash (DD)" },
+	{ on = "<Delete>",   run = "remove --permanently",  desc = "Delete permanently (asks)" },
+
+	# rename, edit
+	{ on = [ "c", "w" ], run = "rename --cursor=before_ext", desc = "Rename (cw)" },
+	{ on = "E",          run = 'shell --block -- nvim %s',   desc = "Edit in nvim" },
+
+	# hidden files, sort (ranger zh / o-keys)
+	{ on = [ "z", "h" ], run = "hidden toggle", desc = "Toggle hidden files" },
+	{ on = [ "o", "n" ], run = "sort natural --reverse=no",                     desc = "Sort by name" },
+	{ on = [ "o", "N" ], run = "sort natural --reverse=yes",                    desc = "Sort by name (reverse)" },
+	{ on = [ "o", "s" ], run = [ "sort size --reverse=yes", "linemode size" ],  desc = "Sort by size, biggest first" },
+	{ on = [ "o", "S" ], run = [ "sort size --reverse=no", "linemode size" ],   desc = "Sort by size, smallest first" },
+	{ on = [ "o", "m" ], run = [ "sort mtime --reverse=yes", "linemode mtime" ], desc = "Sort by modified, newest first" },
+	{ on = [ "o", "M" ], run = [ "sort mtime --reverse=no", "linemode mtime" ],  desc = "Sort by modified, oldest first" },
+	{ on = [ "o", "e" ], run = "sort extension --reverse=no",                   desc = "Sort by extension" },
+
+	# fzf jump (was z, now on ranger's Ctrl+f)
+	{ on = "<C-f>", run = "plugin fzf", desc = "Jump via fzf" },
+
+	# tabs
+	{ on = "<C-n>",      run = "tab_create ~", desc = "New tab in ~" },
+	{ on = [ "g", "n" ], run = "tab_create ~", desc = "New tab in ~" },
+
+	# go to (gd, gh, gc exist already)
+	{ on = [ "g", "p" ], run = "cd ~/Projektid", desc = "Go to ~/Projektid" },
+	{ on = [ "g", "m" ], run = "cd /run/media",  desc = "Go to /run/media" },
+]

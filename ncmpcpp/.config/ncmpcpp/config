@@ -1,0 +1,21 @@
+# Only my settings; everything else is ncmpcpp's default.
+# All options: /usr/share/doc/ncmpcpp/config
+
+mpd_music_dir = ~/Music
+
+# Start split: media library left, current playlist right (focus on the library).
+# Visualizer is still on key 8.
+startup_screen = media_library
+startup_slave_screen = playlist
+startup_slave_screen_focus = no
+locked_screen_width_part = 60
+
+# Visualizer, fed by the "Visualizer feed" fifo output in ~/.config/mpd/mpd.conf
+visualizer_data_source = /tmp/mpd.fifo
+visualizer_output_name = Visualizer feed
+visualizer_in_stereo = yes
+visualizer_type = spectrum
+
+# Media library: group by album artist, sort "The X" under X
+media_library_primary_tag = album_artist
+ignore_leading_the = yes

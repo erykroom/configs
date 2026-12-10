@@ -1,0 +1,16 @@
+#!/bin/sh
+# Low battery warning, run every 2 min by ~/.config/systemd/user/battery-warn.timer.
+# Notifies once per discharge when BAT0 is at 10% or less; resets when not discharging.
+bat=/sys/class/power_supply/BAT0
+flag="$XDG_RUNTIME_DIR/battery-warned"
+
+cap=$(cat "$bat/capacity")
+status=$(cat "$bat/status")
+
+if [ "$status" = Discharging ] && [ "$cap" -le 10 ]; then
+	[ -e "$flag" ] && exit 0
+	notify-send -u critical "Battery low: ${cap}%" "Plug in the charger."
+	touch "$flag"
+else
+	rm -f "$flag"
+fi

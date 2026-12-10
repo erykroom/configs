@@ -1,0 +1,6 @@
+# Only my changes; yazi loads its built-in defaults first.
+
+[mgr]
+ratio     = [ 1, 3, 4 ]   # ranger's column widths
+sort_by   = "natural"     # ranger default: file2 before file10
+linemode  = "size"        # size on the right, like ranger
