@@ -1,4 +1,4 @@
-my personal configs
+configs
 
 ```sh
 git clone git@github.com:erykroom/configs.git ~/dotfiles
